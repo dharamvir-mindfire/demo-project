@@ -1,4 +1,4 @@
-using DemoProject.Domain.Config;
+using DemoProject.Infrastructure.Extensions;
 
 public class Program
 {
@@ -6,15 +6,13 @@ public class Program
     {
         var builder = WebApplication.CreateBuilder(args);
 
-        var Configuration = builder.Configuration;
+        var configuration = builder.Configuration;
 
-        builder.Services.ConfigureServices(Configuration);
+        builder.Services.AddAppServices(configuration);
 
         var app = builder.Build();
-        app.UseConfiguration(Configuration);
+        app.UseAppConfiguration(configuration);
         app.Run();
     }
-
-
 }
 

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio Version 18
-VisualStudioVersion = 18.11.12306.390 stable
+VisualStudioVersion = 18.11.12306.390
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DemoProject.App", "DemoProject.App.csproj", "{01CE6DDC-480D-4288-8744-CFBACD1B507F}"
 EndProject
@@ -15,7 +15,7 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DemoProject.Test.XUnit", ".
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "DemoProject.Test.MS", "..\DemoProject.MSTest\DemoProject.Test.MS.csproj", "{366E9C45-C762-4BBF-9381-2B8B86A39F3B}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "frontend.react", "..\Frontend.React\frontend.react.csproj", "{8D70BD41-78A9-7248-A9D5-12D3A6575FDA}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Frontend.React", "..\Frontend.React\Frontend.React.csproj", "{8D70BD41-78A9-7248-A9D5-12D3A6575FDA}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

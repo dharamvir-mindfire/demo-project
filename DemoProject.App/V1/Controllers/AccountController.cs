@@ -1,6 +1,6 @@
 ﻿using Asp.Versioning;
-using DemoProject.Dtos;
-using DemoProject.IServices;
+using DemoProject.Domain.Dtos;
+using DemoProject.Domain.Interfaces;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.Extensions.Caching.Memory;
 

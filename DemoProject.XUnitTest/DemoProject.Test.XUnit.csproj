@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net8.0</TargetFramework>
@@ -21,6 +21,7 @@
   <ItemGroup>
     <ProjectReference Include="..\DemoProject.Data\DemoProject.Data.csproj" />
     <ProjectReference Include="..\DemoProject.Domain\DemoProject.Domain.csproj" />
+    <ProjectReference Include="..\DemoProject.Infrastructure\DemoProject.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>

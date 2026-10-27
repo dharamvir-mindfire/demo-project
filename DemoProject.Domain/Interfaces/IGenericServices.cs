@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-
-namespace DemoProject.Infrastructure.IServices
+namespace DemoProject.Domain.Interfaces
 {
     public interface IGenericServices<T> where T : class
     {

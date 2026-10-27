@@ -1,8 +1,6 @@
 ﻿using Asp.Versioning;
-using DemoProject.Dtos;
-using DemoProject.Infrastructure.IServices;
-using DemoProject.Models;
-using Mapster;
+using DemoProject.Domain.Dtos;
+using DemoProject.Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -16,16 +14,17 @@ namespace DemoProject.App.V2.Controllers
     [Authorize(Roles = "Customer")]
     public class PersonsController : ControllerBase
     {
-        private readonly IGenericServices<Person> _personServices;
-        public PersonsController(IGenericServices<Person> personServices)
+        private readonly IPersonServices _personServices;
+        public PersonsController(IPersonServices personServices)
         {
             _personServices = personServices;
         }
         [HttpGet]
-        public IActionResult GetAll(int page)
+        public IActionResult GetAll()
         {
-            var response = _personServices.GetAll(page);
-            return new JsonResult(response);
+            var response = _personServices.GetAll();
+            Response.StatusCode = response.StatusCode;
+            return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpGet]
         public IActionResult Get(int id)
@@ -36,14 +35,16 @@ namespace DemoProject.App.V2.Controllers
         [HttpPost]
         public IActionResult Add(PersonDto payload)
         {
-            var response = _personServices.Add(payload.Adapt<Person>());
-            return new JsonResult(response);
+            var response = _personServices.Add(payload);
+            Response.StatusCode = response.StatusCode;
+            return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpPut]
         public IActionResult Update(PersonDto payload)
         {
-            var response = _personServices.Update(payload.Adapt<Person>());
-            return new JsonResult(response);
+            var response = _personServices.Update(payload);
+            Response.StatusCode = response.StatusCode;
+            return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpDelete]
         public IActionResult Delete(Int64 id)

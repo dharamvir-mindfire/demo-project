@@ -1,7 +1,6 @@
-﻿using DemoProject.Dtos;
+using DemoProject.Domain.Dtos;
 
-namespace DemoProject.IServices
-
+namespace DemoProject.Domain.Interfaces
 {
     public interface IPersonServices
     {

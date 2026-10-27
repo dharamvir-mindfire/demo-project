@@ -1,6 +1,6 @@
 ﻿using Asp.Versioning;
-using DemoProject.Dtos;
-using DemoProject.IServices;
+using DemoProject.Domain.Dtos;
+using DemoProject.Domain.Interfaces;
 using Mapster;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;

@@ -1,9 +1,7 @@
-﻿using DemoProject.Dtos;
-using DemoProject.Helpers;
+﻿using DemoProject.Domain.Dtos;
+using DemoProject.Infrastructure.Services;
 using DemoProject.Models;
-using DemoProject.Domain;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Moq;
 
@@ -14,15 +12,15 @@ namespace DemoProject.Test
         private readonly AuthServices authServices;
         private readonly AuthHelpers authHelpers;
         private readonly List<ApplicationUser> _users = new List<ApplicationUser>
-            {
-                 new ApplicationUser() { Id = "6da5264a-d3c7-43af-b772-7fe9fee1e0d3", UserName="dharamvir1@mindfiresolutions.com", PasswordHash="AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==" },
-            };
+        {
+            new ApplicationUser { Id = "6da5264a-d3c7-43af-b772-7fe9fee1e0d3", UserName = "dharamvir1@mindfiresolutions.com", PasswordHash = "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==" }
+        };
         private readonly Dictionary<string, IList<string>> _userRoles = new Dictionary<string, IList<string>>
         {
             { "6da5264a-d3c7-43af-b772-7fe9fee1e0d3", new List<string> { "Customer" } }
         };
 
-public Mock<UserManager<TUser>> MockUserManager<TUser>(List<TUser> ls) where TUser : class
+        public Mock<UserManager<TUser>> MockUserManager<TUser>(List<TUser> ls) where TUser : class
         {
             var store = new Mock<IUserStore<TUser>>();
             var mgr = new Mock<UserManager<TUser>>(store.Object, null, null, null, null, null, null, null, null);
@@ -30,13 +28,20 @@ public Mock<UserManager<TUser>> MockUserManager<TUser>(List<TUser> ls) where TUs
             mgr.Object.PasswordValidators.Add(new PasswordValidator<TUser>());
 
             mgr.Setup(m => m.FindByNameAsync(It.IsAny<string>()))
-            .Returns((string userName) => Task.FromResult(this._users.FirstOrDefault(u => u.UserName == userName)));
+                .Returns((string userName) => Task.FromResult(_users.FirstOrDefault(u => u.UserName == userName)) as Task<TUser>);
 
             mgr.Setup(m => m.CheckPasswordAsync(It.IsAny<TUser>(), It.IsAny<string>()))
-            .ReturnsAsync(true);
+                .ReturnsAsync(true);
 
             mgr.Setup(m => m.GetRolesAsync(It.IsAny<TUser>()))
-            .ReturnsAsync((ApplicationUser user) => _userRoles.ContainsKey(user.Id) ? _userRoles[user.Id] : new List<string>());
+                .ReturnsAsync((TUser user) =>
+                {
+                    if (user is ApplicationUser appUser && _userRoles.ContainsKey(appUser.Id))
+                    {
+                        return _userRoles[appUser.Id];
+                    }
+                    return new List<string>();
+                });
 
             mgr.Setup(x => x.DeleteAsync(It.IsAny<TUser>())).ReturnsAsync(IdentityResult.Success);
             mgr.Setup(x => x.CreateAsync(It.IsAny<TUser>(), It.IsAny<string>())).ReturnsAsync(IdentityResult.Success).Callback<TUser, string>((x, y) => ls.Add(x));
@@ -55,10 +60,10 @@ public Mock<UserManager<TUser>> MockUserManager<TUser>(List<TUser> ls) where TUs
             authHelpers = new AuthHelpers(mockConfig.Object);
             authServices = new AuthServices(userManager.Object, authHelpers);
         }
+
         [Fact]
-        public async void Login()
+        public async Task Login()
         {
-            // Act
             var payload = new LoginDto
             {
                 UserName = "dharamvir1@mindfiresolutions.com",
@@ -66,13 +71,12 @@ public Mock<UserManager<TUser>> MockUserManager<TUser>(List<TUser> ls) where TUs
             };
             var response = await authServices.Login(payload);
 
-            // Assert
-            Assert.Equal(response.StatusCode, 200);
+            Assert.Equal(200, response.StatusCode);
         }
+
         [Fact]
-        public async void Register()
+        public async Task Register()
         {
-            // Act
             var payload = new RegistrationDto
             {
                 FullName = "Dharamvir",
@@ -83,8 +87,7 @@ public Mock<UserManager<TUser>> MockUserManager<TUser>(List<TUser> ls) where TUs
             };
             var response = await authServices.Register(payload);
 
-            // Assert
-            Assert.Equal(response.StatusCode, 200);
+            Assert.Equal(200, response.StatusCode);
         }
     }
 }
