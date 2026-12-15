@@ -1,7 +1,7 @@
-﻿using DemoProject.Database;
+﻿using DemoProject.Data.Models;
+using DemoProject.Database;
 using DemoProject.Domain.Dtos;
 using DemoProject.Infrastructure.Services;
-using DemoProject.Models;
 using Microsoft.EntityFrameworkCore;
 using Moq;
 

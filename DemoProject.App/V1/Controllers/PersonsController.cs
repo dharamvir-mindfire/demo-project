@@ -1,7 +1,6 @@
 ﻿using Asp.Versioning;
 using DemoProject.Domain.Dtos;
 using DemoProject.Domain.Interfaces;
-using Mapster;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -27,10 +26,17 @@ namespace DemoProject.App.V1.Controllers
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
-        [HttpGet]
+        [HttpGet("id:int")]
         public IActionResult Get(int id)
         {
             var response = _personServices.Get(id);
+            Response.StatusCode = response.StatusCode;
+            return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
+        }
+        [HttpGet("id")]
+        public IActionResult Get(string id)
+        {
+            var response = _personServices.Get(1);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }

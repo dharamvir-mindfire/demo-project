@@ -1,4 +1,4 @@
-﻿namespace DemoProject.Models
+﻿namespace DemoProject.Data.Models
 {
     public class Person
     {

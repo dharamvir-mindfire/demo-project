@@ -1,5 +1,5 @@
 ﻿
-using DemoProject.Models;
+using DemoProject.Data.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore;
@@ -23,5 +23,7 @@ namespace DemoProject.Database
             Seeder.FirstUserSeeder(builder);
         }
         public virtual DbSet<Person> Persons { get; set; }
+        public virtual DbSet<PersonType> PersonTypes { get; set; }
+        public virtual DbSet<AutoDeleteUser> DeleteUsers { get; set; }
     }
 }

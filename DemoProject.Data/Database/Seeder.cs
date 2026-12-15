@@ -1,4 +1,4 @@
-﻿using DemoProject.Models;
+﻿using DemoProject.Data.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 

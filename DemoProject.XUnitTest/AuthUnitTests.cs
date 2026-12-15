@@ -1,6 +1,6 @@
-﻿using DemoProject.Domain.Dtos;
+﻿using DemoProject.Data.Models;
+using DemoProject.Domain.Dtos;
 using DemoProject.Infrastructure.Services;
-using DemoProject.Models;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.Extensions.Configuration;
 using Moq;

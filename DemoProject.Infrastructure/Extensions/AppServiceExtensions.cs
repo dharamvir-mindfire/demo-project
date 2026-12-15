@@ -1,5 +1,6 @@
 using Asp.Versioning.ApiExplorer;
 using DemoProject.Database;
+using Hangfire;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -9,7 +10,7 @@ namespace DemoProject.Infrastructure.Extensions;
 
 public static class AppServiceExtensions
 {
-    public static IApplicationBuilder UseAppConfiguration(this IApplicationBuilder app, IConfiguration configuration)
+    public static IApplicationBuilder UseAppConfiguration(this IApplicationBuilder app, IConfiguration configuration, IBackgroundJobClient? backgroundJobs = null)
     {
         if (app is not WebApplication webApp)
             throw new InvalidOperationException("App configuration can only be used with WebApplication.");
@@ -21,6 +22,8 @@ public static class AppServiceExtensions
         }
 
         app.UseOpenApi();
+        app.UseHangfireDashboard();
+
         var provider = app.ApplicationServices.GetRequiredService<IApiVersionDescriptionProvider>();
         app.UseSwaggerUi(options =>
         {
@@ -39,6 +42,7 @@ public static class AppServiceExtensions
         webApp.UseAuthentication();
         webApp.UseAuthorization();
         webApp.MapControllers();
+
         return app;
     }
 }

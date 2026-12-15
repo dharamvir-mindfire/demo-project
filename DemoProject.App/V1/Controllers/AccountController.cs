@@ -8,7 +8,7 @@ namespace DemoProject.App.V1.Controllers
 {
     [ApiController]
     [Route("api/v{version:apiVersion}/[controller]/[action]")]
-    [ApiVersion("1.0", Deprecated = true)]
+    [ApiVersion("1.0")]
     public class AccountController : Controller
     {
         private readonly IAuthServices _authServices;

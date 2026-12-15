@@ -1,6 +1,6 @@
+using DemoProject.Data.Models;
 using DemoProject.Domain.Dtos;
 using DemoProject.Domain.Interfaces;
-using DemoProject.Models;
 using Microsoft.AspNetCore.Identity;
 
 namespace DemoProject.Infrastructure.Services;
@@ -32,6 +32,7 @@ public class AuthServices : IAuthServices
         };
 
         var result = await _userManager.CreateAsync(user, payload.Password);
+
         if (!result.Succeeded)
         {
             var errors = string.Join("; ", result.Errors.Select(e => e.Description));

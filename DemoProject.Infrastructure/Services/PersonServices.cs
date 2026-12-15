@@ -1,12 +1,12 @@
+using DemoProject.Data.Models;
 using DemoProject.Database;
 using DemoProject.Domain.Dtos;
 using DemoProject.Domain.Interfaces;
-using DemoProject.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace DemoProject.Infrastructure.Services;
 
-public class PersonServices : IPersonServices
+public sealed class PersonServices : IPersonServices
 {
     private readonly AppDbContext _context;
 
@@ -56,7 +56,6 @@ public class PersonServices : IPersonServices
             }
         };
     }
-
     public ResponseDto<PersonDto> Add(PersonDto payload)
     {
         if (payload is null)
@@ -69,10 +68,13 @@ public class PersonServices : IPersonServices
             Name = payload.Name,
             Email = payload.Email,
             PhoneNumber = payload.PhoneNumber,
-            Address = payload.Address
+            Address = payload.Address,
         };
 
-        _context.Persons.Add(entity);
+        var personType = new PersonType() { PersonId = entity.Id };
+
+        _context.Persons.AddAsync(entity);
+        _context.PersonTypes.Add(personType);
         _context.SaveChanges();
 
         payload.Id = entity.Id;

@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Identity;
-namespace DemoProject.Models
+
+namespace DemoProject.Data.Models
 {
     public class ApplicationUser : IdentityUser
     {

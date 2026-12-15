@@ -1,10 +1,11 @@
-
 using Asp.Versioning;
 using Asp.Versioning.ApiExplorer;
+using DemoProject.Data.Models;
 using DemoProject.Database;
 using DemoProject.Domain.Interfaces;
+using DemoProject.Infrastructure.Interceptors;
 using DemoProject.Infrastructure.Services;
-using DemoProject.Models;
+using Hangfire;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
@@ -41,14 +42,25 @@ public static class ServiceCollectionExtensions
         var connectionString = configuration.GetConnectionString("DbConnection")
             ?? configuration.GetConnectionString("DefaultConnection");
 
-        if (!string.IsNullOrWhiteSpace(connectionString))
+        services.AddSingleton<AuditLogInterceptor>();
+        services.AddDbContext<AppDbContext>((sp, options) =>
         {
-            services.AddDbContext<AppDbContext>(options => options.UseSqlServer(connectionString));
-        }
-        else
-        {
-            services.AddDbContext<AppDbContext>(options => options.UseInMemoryDatabase("DemoProject"));
-        }
+            if (!string.IsNullOrWhiteSpace(connectionString))
+            {
+                options.UseSqlServer(connectionString);
+            }
+            else
+            {
+                options.UseInMemoryDatabase("DemoProject");
+            }
+            options.AddInterceptors(sp.GetRequiredService<AuditLogInterceptor>());
+        });
+
+        // Add Hangfire services.
+        services.AddHangfire(options => options.UseSimpleAssemblyNameTypeSerializer().UseSqlServerStorage(configuration.GetConnectionString("HangfireConnection")));
+
+        // Add the processing server as IHostedService
+        services.AddHangfireServer();
 
         services.AddIdentity<ApplicationUser, IdentityRole>(options =>
             {
