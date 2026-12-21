@@ -1,6 +1,5 @@
 import React, { PropsWithChildren } from 'react';
 import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect'; // for matchers like .toBeInTheDocument
 import { useRegisterMutation } from '../../services/authServices';
 import Registration from '.';
 import { BrowserRouter as Router } from 'react-router-dom';

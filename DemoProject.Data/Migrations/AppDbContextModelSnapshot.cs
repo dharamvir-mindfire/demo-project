@@ -17,7 +17,7 @@ namespace DemoProject.Data.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.6")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -95,7 +95,7 @@ namespace DemoProject.Data.Migrations
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5j778e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "509460e0-da25-4ca1-ad58-ec72fc49f2eb",
+                            ConcurrencyStamp = "75357761-e952-4bed-adbb-9abd1de486f4",
                             Email = "dharamvir1@mindfiresolutions.com",
                             EmailConfirmed = false,
                             FullName = "Dharamvir",
@@ -103,7 +103,7 @@ namespace DemoProject.Data.Migrations
                             NormalizedUserName = "DHARAMVIR1@MINDFIRESOLUTIONS.COM",
                             PasswordHash = "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "77796379-fe19-4de0-99e6-5b3a93ac7753",
+                            SecurityStamp = "857780c8-ffa9-471c-9ff8-41bde88f5e40",
                             TwoFactorEnabled = false,
                             UserName = "dharamvir1@mindfiresolutions.com"
                         });
@@ -206,12 +206,14 @@ namespace DemoProject.Data.Migrations
                         new
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5c578e",
+                            ConcurrencyStamp = "5ed80294-c6e7-42ec-8039-1cdb82729e6b",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = "7e51f693-ff34-49fe-a998-d53192b40e51",
+                            ConcurrencyStamp = "2eade426-7951-466b-a5b8-84b83ac39164",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

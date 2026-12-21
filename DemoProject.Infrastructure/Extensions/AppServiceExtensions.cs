@@ -39,9 +39,12 @@ public static class AppServiceExtensions
             }
         });
         webApp.UseCors("MyPolicy");
+        app.UseDefaultFiles();
+        app.UseStaticFiles();
         webApp.UseAuthentication();
         webApp.UseAuthorization();
         webApp.MapControllers();
+        webApp.MapFallbackToFile("index.html");
 
         return app;
     }

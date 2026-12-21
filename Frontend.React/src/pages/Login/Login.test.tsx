@@ -1,16 +1,22 @@
-import React, { PropsWithChildren } from 'react';
-import { render, screen, fireEvent, act, waitFor } from '@testing-library/react';
-import '@testing-library/jest-dom/extend-expect'; // for matchers like .toBeInTheDocument
-import { useLoginMutation } from '../../services/authServices';
-import Login from '.';
-import { BrowserRouter as Router } from 'react-router-dom';
+import React, { PropsWithChildren } from "react";
+import {
+  render,
+  screen,
+  fireEvent,
+  act,
+  waitFor,
+} from "@testing-library/react";
+import "@testing-library/jest-dom";
+import { useLoginMutation } from "../../services/authServices";
+import Login from ".";
+import { BrowserRouter as Router } from "react-router-dom";
 
 const mockData = {
-  userName: 'dharamvir@example.com',
-  password: 'Nokia@123',
-}
+  userName: "dharamvir@example.com",
+  password: "Nokia@123",
+};
 // Mock the login mutation hook
-jest.mock('../../services/authServices', () => ({
+jest.mock("../../services/authServices", () => ({
   useLoginMutation: jest.fn(),
 }));
 
@@ -20,12 +26,12 @@ beforeEach(() => {
   (useLoginMutation as jest.Mock).mockReturnValue([mockLoginUser]);
 });
 
-describe('Login form', () => {
-  test('renders Login component', () => {
+describe("Login form", () => {
+  test("renders Login component", () => {
     render(
       <Router>
         <Login />
-      </Router>
+      </Router>,
     );
 
     expect(screen.getByText(/User Login/i)).toBeInTheDocument();
@@ -34,12 +40,12 @@ describe('Login form', () => {
     expect(screen.getByText(/Sign in/i)).toBeInTheDocument();
     expect(screen.getByText(/New User/i)).toBeInTheDocument();
   });
-  it('submits the form with correct data', async () => {
-    mockLoginUser.mockResolvedValue({ data: 'Login successful!' });
+  it("submits the form with correct data", async () => {
+    mockLoginUser.mockResolvedValue({ data: "Login successful!" });
     const { getByTestId } = render(
       <Router>
         <Login />
-      </Router>
+      </Router>,
     );
 
     fireEvent.change(getByTestId("userName"), {
@@ -49,13 +55,12 @@ describe('Login form', () => {
       target: { value: mockData?.password },
     });
     await act(async () => {
-      fireEvent.click(getByTestId('sign-in'));
-    })
+      fireEvent.click(getByTestId("sign-in"));
+    });
 
     await waitFor(() => {
       expect(mockLoginUser).toHaveBeenCalledWith(mockData);
       expect(screen.getByText(/LoggedIn Successfully/i)).toBeInTheDocument();
     });
   });
-
 });
