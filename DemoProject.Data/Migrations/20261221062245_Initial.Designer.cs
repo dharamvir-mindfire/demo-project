@@ -12,20 +12,20 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DemoProject.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20240712085306_first-user")]
-    partial class firstuser
+    [Migration("20261221062245_Initial")]
+    partial class Initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "8.0.6")
+                .HasAnnotation("ProductVersion", "10.0.16")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("DemoProject.Models.ApplicationUser", b =>
+            modelBuilder.Entity("DemoProject.Data.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -98,20 +98,38 @@ namespace DemoProject.Data.Migrations
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5j778e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "1976680f-ce99-4794-b0ab-90041b5d78ac",
+                            ConcurrencyStamp = "32cbe1b1-e6a2-419d-a0ab-09816845482b",
                             Email = "dharamvir1@mindfiresolutions.com",
                             EmailConfirmed = false,
                             FullName = "Dharamvir",
                             LockoutEnabled = false,
-                            PasswordHash = "$2a$04$KA8l.hSjqUQ.lrB/29m.TOaIanvVyydGHsYrqaqOMamxDhL9aS9S6",
+                            NormalizedUserName = "DHARAMVIR1@MINDFIRESOLUTIONS.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "bf194ceb-3d24-4a2a-943c-196729cd75d0",
+                            SecurityStamp = "480c2e6d-dc8f-4e96-bb7d-0794a436baff",
                             TwoFactorEnabled = false,
                             UserName = "dharamvir1@mindfiresolutions.com"
                         });
                 });
 
-            modelBuilder.Entity("DemoProject.Models.Person", b =>
+            modelBuilder.Entity("DemoProject.Data.Models.AutoDeleteUser", b =>
+                {
+                    b.Property<long>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("bigint");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("DeleteUsers");
+                });
+
+            modelBuilder.Entity("DemoProject.Data.Models.Person", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -137,6 +155,28 @@ namespace DemoProject.Data.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Persons");
+                });
+
+            modelBuilder.Entity("DemoProject.Data.Models.PersonType", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<long>("PersonId")
+                        .HasColumnType("bigint");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("PersonId");
+
+                    b.ToTable("PersonTypes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -169,12 +209,14 @@ namespace DemoProject.Data.Migrations
                         new
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5c578e",
+                            ConcurrencyStamp = "b1ad9425-5c96-45ec-8427-d8fe122eb6a4",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = "7e51f693-ff34-49fe-a998-d53192b40e51",
+                            ConcurrencyStamp = "74dd14ff-70a7-4483-9cf8-1c6fd90f1301",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });
@@ -193,6 +235,24 @@ namespace DemoProject.Data.Migrations
                     b.HasIndex("RoleId");
 
                     b.ToTable("AspNetUserRoles", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            UserId = "7de6b658-4034-4dd8-9480-bb985e5j778e",
+                            RoleId = "7e51f693-ff34-49fe-a998-d53192b40e51"
+                        });
+                });
+
+            modelBuilder.Entity("DemoProject.Data.Models.PersonType", b =>
+                {
+                    b.HasOne("DemoProject.Data.Models.Person", "Person")
+                        .WithMany()
+                        .HasForeignKey("PersonId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Person");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
@@ -203,7 +263,7 @@ namespace DemoProject.Data.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("DemoProject.Models.ApplicationUser", null)
+                    b.HasOne("DemoProject.Data.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)

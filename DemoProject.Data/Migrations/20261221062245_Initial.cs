@@ -8,7 +8,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace DemoProject.Data.Migrations
 {
     /// <inheritdoc />
-    public partial class initial : Migration
+    public partial class Initial : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -54,14 +54,27 @@ namespace DemoProject.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "DeleteUsers",
+                columns: table => new
+                {
+                    Id = table.Column<long>(type: "bigint", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    UserId = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_DeleteUsers", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "Persons",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(450)", maxLength: 450, nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(max)", nullable: true),
+                    Email = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
+                    PhoneNumber = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
@@ -93,14 +106,44 @@ namespace DemoProject.Data.Migrations
                         onDelete: ReferentialAction.Cascade);
                 });
 
+            migrationBuilder.CreateTable(
+                name: "PersonTypes",
+                columns: table => new
+                {
+                    Id = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    PersonId = table.Column<long>(type: "bigint", nullable: false),
+                    Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_PersonTypes", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_PersonTypes_Persons_PersonId",
+                        column: x => x.PersonId,
+                        principalTable: "Persons",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                });
+
             migrationBuilder.InsertData(
                 table: "AspNetRoles",
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "7de6b658-4034-4dd8-9480-bb985e5c578e", null, "Admin", "ADMIN" },
-                    { "7e51f693-ff34-49fe-a998-d53192b40e51", null, "Customer", "CUSTOMER" }
+                    { "7de6b658-4034-4dd8-9480-bb985e5c578e", "b1ad9425-5c96-45ec-8427-d8fe122eb6a4", "Admin", "ADMIN" },
+                    { "7e51f693-ff34-49fe-a998-d53192b40e51", "74dd14ff-70a7-4483-9cf8-1c6fd90f1301", "Customer", "CUSTOMER" }
                 });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUsers",
+                columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
+                values: new object[] { "7de6b658-4034-4dd8-9480-bb985e5j778e", 0, "32cbe1b1-e6a2-419d-a0ab-09816845482b", "dharamvir1@mindfiresolutions.com", false, "Dharamvir", false, null, null, "DHARAMVIR1@MINDFIRESOLUTIONS.COM", "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==", null, false, "480c2e6d-dc8f-4e96-bb7d-0794a436baff", false, "dharamvir1@mindfiresolutions.com" });
+
+            migrationBuilder.InsertData(
+                table: "AspNetUserRoles",
+                columns: new[] { "RoleId", "UserId" },
+                values: new object[] { "7e51f693-ff34-49fe-a998-d53192b40e51", "7de6b658-4034-4dd8-9480-bb985e5j778e" });
 
             migrationBuilder.CreateIndex(
                 name: "RoleNameIndex",
@@ -125,6 +168,11 @@ namespace DemoProject.Data.Migrations
                 column: "NormalizedUserName",
                 unique: true,
                 filter: "[NormalizedUserName] IS NOT NULL");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_PersonTypes_PersonId",
+                table: "PersonTypes",
+                column: "PersonId");
         }
 
         /// <inheritdoc />
@@ -134,13 +182,19 @@ namespace DemoProject.Data.Migrations
                 name: "AspNetUserRoles");
 
             migrationBuilder.DropTable(
-                name: "Persons");
+                name: "DeleteUsers");
+
+            migrationBuilder.DropTable(
+                name: "PersonTypes");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
 
             migrationBuilder.DropTable(
                 name: "AspNetUsers");
+
+            migrationBuilder.DropTable(
+                name: "Persons");
         }
     }
 }

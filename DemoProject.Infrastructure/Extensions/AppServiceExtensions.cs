@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.FileProviders;
 
 namespace DemoProject.Infrastructure.Extensions;
 
@@ -40,7 +41,11 @@ public static class AppServiceExtensions
         });
         webApp.UseCors("MyPolicy");
         app.UseDefaultFiles();
-        app.UseStaticFiles();
+        var reactFolderPath = Path.Combine(webApp.Environment.ContentRootPath, "ReactApp");
+        app.UseStaticFiles(new StaticFileOptions
+        {
+            FileProvider = new PhysicalFileProvider(reactFolderPath)
+        });
         webApp.UseAuthentication();
         webApp.UseAuthorization();
         webApp.MapControllers();

@@ -1,30 +1,22 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { store } from "../store";
+import { baseQueryWithInterceptor } from "./rtkInterceptor";
+
+const controller = "Persons";
 
 export const empServices = createApi({
   reducerPath: "empServices",
-  baseQuery: fetchBaseQuery({
-    baseUrl: "https://localhost:44311/api/v2/Persons/",
-    prepareHeaders: (headers, { getState }: any) => {
-      const token = getState().authUser.token;
-
-      headers.set("content-type", `application/json`);
-      if (token) {
-        headers.set("Authorization", `Bearer ${token}`);
-      }
-      return headers;
-    },
-  }),
+  baseQuery: baseQueryWithInterceptor,
   endpoints: (builder) => ({
     getPersons: builder.query<any[], any>({
-      query: (page=0) => "GetAll?page=" + page,
+      query: (page = 0) => `${controller}/GetAll?page=${page}`,
     }),
     getPerson: builder.query<any, any>({
-      query: (id) => `Get?id=${id}`,
+      query: (id) => `${controller}/Get?id=${id}`,
     }),
     addPerson: builder.mutation<any, any>({
       query: (payload) => ({
-        url: `Add`,
+        url: `${controller}/Add`,
         method: "POST",
         body: JSON.stringify(payload),
       }),
@@ -38,15 +30,15 @@ export const empServices = createApi({
               undefined,
               (draft) => {
                 draft.push(data);
-              }
-            )
+              },
+            ),
           );
         } catch {}
       },
     }),
     updatePerson: builder.mutation<any, any>({
       query: (payload) => ({
-        url: `Update`,
+        url: `${controller}/Update`,
         method: "PUT",
         body: JSON.stringify(payload),
       }),
@@ -57,8 +49,8 @@ export const empServices = createApi({
             empServices.util.updateQueryData(
               "getPersons",
               undefined,
-              (draft) => {}
-            )
+              (draft) => {},
+            ),
           );
         } catch {}
       },

@@ -25,15 +25,17 @@ namespace DemoProject.Database
         {
             string userId = "7de6b658-4034-4dd8-9480-bb985e5j778e";
             string email = "dharamvir1@mindfiresolutions.com";
-            builder.Entity<ApplicationUser>().HasData(new ApplicationUser
+            var passwordhasher = new PasswordHasher<ApplicationUser>();
+            var user = new ApplicationUser
             {
                 Id = userId,
                 FullName = "Dharamvir",
                 Email = email,
                 NormalizedUserName = email.ToUpper(),
-                UserName = email,
-                PasswordHash = "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q=="
-            });
+                UserName = email
+            };
+            user.PasswordHash = passwordhasher.HashPassword(user, "Admin@123");
+            builder.Entity<ApplicationUser>().HasData();
             builder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string> { RoleId = "7e51f693-ff34-49fe-a998-d53192b40e51", UserId = userId });
         }
     }

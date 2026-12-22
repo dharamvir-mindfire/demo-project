@@ -47,6 +47,15 @@
 	  <ProjectReference Include="..\DemoProject.Domain\DemoProject.Domain.csproj" />
 	</ItemGroup>
 	<ItemGroup>
+		<!-- Exclude all environment-specific appsettings files from publishing -->
+		<Content Update="appsettings.*.json" CopyToPublishDirectory="Never" />
+
+		<!-- Re-include only the matching environment file if EnvironmentName is passed -->
+		<Content Update="appsettings.$(EnvironmentName).json"
+				 CopyToPublishDirectory="PreserveNewest"
+				 Condition="'$(EnvironmentName)' != ''" />
+	</ItemGroup>
+	<ItemGroup>
 	  <Folder Include="wwwroot\" />
 	</ItemGroup>
 	<Target Name="BuildReact" BeforeTargets="Build">
@@ -58,6 +67,6 @@
 			<ReactDistFiles Include="$(ProjectDir)..\Frontend.React\build\**\*" />
 		</ItemGroup>
 
-		<Copy SourceFiles="@(ReactDistFiles)" DestinationFiles="@(ReactDistFiles->'$(ProjectDir)wwwroot\%(RecursiveDir)%(Filename)%(Extension)')" />
+		<Copy SourceFiles="@(ReactDistFiles)" DestinationFiles="@(ReactDistFiles->'$(ProjectDir)ReactApp\%(RecursiveDir)%(Filename)%(Extension)')" />
 	</Target>
 </Project>

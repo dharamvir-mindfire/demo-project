@@ -95,7 +95,7 @@ namespace DemoProject.Data.Migrations
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5j778e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "75357761-e952-4bed-adbb-9abd1de486f4",
+                            ConcurrencyStamp = "32cbe1b1-e6a2-419d-a0ab-09816845482b",
                             Email = "dharamvir1@mindfiresolutions.com",
                             EmailConfirmed = false,
                             FullName = "Dharamvir",
@@ -103,7 +103,7 @@ namespace DemoProject.Data.Migrations
                             NormalizedUserName = "DHARAMVIR1@MINDFIRESOLUTIONS.COM",
                             PasswordHash = "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "857780c8-ffa9-471c-9ff8-41bde88f5e40",
+                            SecurityStamp = "480c2e6d-dc8f-4e96-bb7d-0794a436baff",
                             TwoFactorEnabled = false,
                             UserName = "dharamvir1@mindfiresolutions.com"
                         });
@@ -123,7 +123,7 @@ namespace DemoProject.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("DeleteUsers");
+                    b.ToTable("DeleteUsers", (string)null);
                 });
 
             modelBuilder.Entity("DemoProject.Data.Models.Person", b =>
@@ -151,7 +151,7 @@ namespace DemoProject.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Persons");
+                    b.ToTable("Persons", (string)null);
                 });
 
             modelBuilder.Entity("DemoProject.Data.Models.PersonType", b =>
@@ -173,7 +173,7 @@ namespace DemoProject.Data.Migrations
 
                     b.HasIndex("PersonId");
 
-                    b.ToTable("PersonTypes");
+                    b.ToTable("PersonTypes", (string)null);
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -206,14 +206,14 @@ namespace DemoProject.Data.Migrations
                         new
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5c578e",
-                            ConcurrencyStamp = "5ed80294-c6e7-42ec-8039-1cdb82729e6b",
+                            ConcurrencyStamp = "b1ad9425-5c96-45ec-8427-d8fe122eb6a4",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = "7e51f693-ff34-49fe-a998-d53192b40e51",
-                            ConcurrencyStamp = "2eade426-7951-466b-a5b8-84b83ac39164",
+                            ConcurrencyStamp = "74dd14ff-70a7-4483-9cf8-1c6fd90f1301",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

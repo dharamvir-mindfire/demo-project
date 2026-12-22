@@ -4,6 +4,7 @@ using DemoProject.Domain.Interfaces;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Caching.Memory;
 
 namespace DemoProject.App.V1.Controllers
 {
@@ -20,9 +21,10 @@ namespace DemoProject.App.V1.Controllers
             _personServices = personServices;
         }
         [HttpGet]
-        public IActionResult GetAll()
+        public IActionResult GetAll([FromServices] IMemoryCache cache)
         {
             var response = _personServices.GetAll();
+            cache.Set(nameof(PersonDto), response.Data ?? [], TimeSpan.FromDays(1));
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
