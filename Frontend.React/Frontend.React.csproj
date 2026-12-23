@@ -13,4 +13,8 @@
     <Exec Command="npm run build" WorkingDirectory="$(MSBuildProjectDirectory)" />
   </Target>
 
+  <ItemGroup>
+    <PackageReference Include="YamlDotNet" Version="18.1.2" />
+  </ItemGroup>
+
 </Project>

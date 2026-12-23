@@ -1,6 +1,7 @@
 ﻿using DemoProject.Data.Models;
 using DemoProject.Database;
 using DemoProject.Domain.Dtos;
+using DemoProject.Domain.Interfaces;
 using DemoProject.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Moq;
@@ -18,6 +19,7 @@ namespace DemoProject.Test
                 .Options;
 
             var mockDbContext = new Mock<AppDbContext>(options);
+            var mockAzureBlobService = new Mock<IAzureBlobService>();
             var persons = new List<Person>
             {
                 new Person { Id = 1, Name = "John Doe", Email = "john.doe@example.com", PhoneNumber = "1234567890", Address = "123 Main St" },
@@ -31,13 +33,13 @@ namespace DemoProject.Test
             mockDbSet.As<IQueryable<Person>>().Setup(m => m.GetEnumerator()).Returns(persons.GetEnumerator());
             mockDbContext.Setup(c => c.Persons).Returns(mockDbSet.Object);
 
-            personServices = new PersonServices(mockDbContext.Object);
+            personServices = new PersonServices(mockDbContext.Object, mockAzureBlobService.Object);
         }
 
         [Fact]
-        public void GetAll()
+        public async Task GetAll()
         {
-            var response = personServices.GetAll();
+            var response = await personServices.GetAll();
 
             Assert.Equal(200, response.StatusCode);
             Assert.Equal(2, response.Data?.Count ?? 0);
@@ -53,21 +55,21 @@ namespace DemoProject.Test
         }
 
         [Fact]
-        public void Add()
+        public async Task Add()
         {
             var payload = new PersonDto
             {
                 Name = "Dharamvir",
                 Email = "dharamvir1@mindfiresolutions.com"
             };
-            var response = personServices.Add(payload);
+            var response = await personServices.Add(payload);
 
             Assert.Equal(200, response.StatusCode);
             Assert.NotNull(response.Data);
         }
 
         [Fact]
-        public void Update()
+        public async Task Update()
         {
             var payload = new PersonDto
             {
@@ -75,7 +77,7 @@ namespace DemoProject.Test
                 Name = "Dharamvir",
                 Email = "dharamvir1@mindfiresolutions.com"
             };
-            var response = personServices.Update(payload);
+            var response = await personServices.Update(payload);
 
             Assert.Equal(200, response.StatusCode);
             Assert.NotNull(response.Data);

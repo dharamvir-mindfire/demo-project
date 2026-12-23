@@ -4,10 +4,10 @@ namespace DemoProject.Domain.Interfaces
 {
     public interface IPersonServices
     {
-        ResponseDto<List<PersonDto>> GetAll();
+        Task<ResponseDto<List<PersonDto>>> GetAll();
         ResponseDto<PersonDto> Get(Int64 id);
-        ResponseDto<PersonDto> Add(PersonDto payload);
-        ResponseDto<PersonDto> Update(PersonDto payload);
+        Task<ResponseDto<PersonDto>> Add(PersonDto payload);
+        Task<ResponseDto<PersonDto>> Update(PersonDto payload);
         ResponseDto<PersonDto> Delete(Int64 id);
     }
 }

@@ -21,9 +21,9 @@ namespace DemoProject.App.V1.Controllers
             _personServices = personServices;
         }
         [HttpGet]
-        public IActionResult GetAll([FromServices] IMemoryCache cache)
+        public async Task<IActionResult> GetAll([FromServices] IMemoryCache cache)
         {
-            var response = _personServices.GetAll();
+            var response = await _personServices.GetAll();
             cache.Set(nameof(PersonDto), response.Data ?? [], TimeSpan.FromDays(1));
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
@@ -43,16 +43,16 @@ namespace DemoProject.App.V1.Controllers
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpPost]
-        public IActionResult Add(PersonDto payload)
+        public async Task<IActionResult> Add(PersonDto payload)
         {
-            var response = _personServices.Add(payload);
+            var response = await _personServices.Add(payload);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpPut]
-        public IActionResult Update(PersonDto payload)
+        public async Task<IActionResult> Update(PersonDto payload)
         {
-            var response = _personServices.Update(payload);
+            var response = await _personServices.Update(payload);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }

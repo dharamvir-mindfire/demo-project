@@ -24,7 +24,7 @@ namespace DemoProject.Database
         public static void FirstUserSeeder(ModelBuilder builder)
         {
             string userId = "7de6b658-4034-4dd8-9480-bb985e5j778e";
-            string email = "dharamvir1@mindfiresolutions.com";
+            string email = "mfsi.dharamvir@gmail.com";
             var passwordhasher = new PasswordHasher<ApplicationUser>();
             var user = new ApplicationUser
             {
@@ -35,7 +35,7 @@ namespace DemoProject.Database
                 UserName = email
             };
             user.PasswordHash = passwordhasher.HashPassword(user, "Admin@123");
-            builder.Entity<ApplicationUser>().HasData();
+            builder.Entity<ApplicationUser>().HasData(user);
             builder.Entity<IdentityUserRole<string>>().HasData(new IdentityUserRole<string> { RoleId = "7e51f693-ff34-49fe-a998-d53192b40e51", UserId = userId });
         }
     }

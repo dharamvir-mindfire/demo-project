@@ -124,6 +124,7 @@ public static class ServiceCollectionExtensions
         services.AddAuthorization();
         services.AddScoped<IAuthHelpers, AuthHelpers>();
         services.AddScoped<IAuthServices, AuthServices>();
+        services.AddScoped<IAzureBlobService, AzureBlobService>();
         services.AddScoped<IPersonServices, PersonServices>();
 
         return services;

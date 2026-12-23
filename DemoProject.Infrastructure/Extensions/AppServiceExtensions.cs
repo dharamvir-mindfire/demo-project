@@ -42,14 +42,15 @@ public static class AppServiceExtensions
         webApp.UseCors("MyPolicy");
         app.UseDefaultFiles();
         var reactFolderPath = Path.Combine(webApp.Environment.ContentRootPath, "ReactApp");
-        app.UseStaticFiles(new StaticFileOptions
+        var staticFileOptions = new StaticFileOptions
         {
             FileProvider = new PhysicalFileProvider(reactFolderPath)
-        });
+        };
+        app.UseStaticFiles(staticFileOptions);
         webApp.UseAuthentication();
         webApp.UseAuthorization();
         webApp.MapControllers();
-        webApp.MapFallbackToFile("index.html");
+        webApp.MapFallbackToFile("index.html", staticFileOptions);
 
         return app;
     }

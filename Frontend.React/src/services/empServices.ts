@@ -18,7 +18,7 @@ export const empServices = createApi({
       query: (payload) => ({
         url: `${controller}/Add`,
         method: "POST",
-        body: JSON.stringify(payload),
+        body: payload,
       }),
       async onQueryStarted(payload, { dispatch, queryFulfilled }) {
         try {
@@ -40,7 +40,7 @@ export const empServices = createApi({
       query: (payload) => ({
         url: `${controller}/Update`,
         method: "PUT",
-        body: JSON.stringify(payload),
+        body: payload,
       }),
       async onQueryStarted(payload, { dispatch, queryFulfilled }) {
         try {

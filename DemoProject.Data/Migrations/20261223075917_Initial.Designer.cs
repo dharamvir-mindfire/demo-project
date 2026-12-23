@@ -12,7 +12,7 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace DemoProject.Data.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20261221062245_Initial")]
+    [Migration("20261223075917_Initial")]
     partial class Initial
     {
         /// <inheritdoc />
@@ -98,17 +98,17 @@ namespace DemoProject.Data.Migrations
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5j778e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "32cbe1b1-e6a2-419d-a0ab-09816845482b",
-                            Email = "dharamvir1@mindfiresolutions.com",
+                            ConcurrencyStamp = "0e17a348-bf57-4743-9441-47b254d80f3a",
+                            Email = "mfsi.dharamvir@gmail.com",
                             EmailConfirmed = false,
                             FullName = "Dharamvir",
                             LockoutEnabled = false,
-                            NormalizedUserName = "DHARAMVIR1@MINDFIRESOLUTIONS.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==",
+                            NormalizedUserName = "MFSI.DHARAMVIR@GMAIL.COM",
+                            PasswordHash = "AQAAAAIAAYagAAAAELXeatkMoAMoo9zB7bqRY/ZwN0/Rs45QxinkS/3OIh+TXey1WSesJ9sfUz0HLDauDg==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "480c2e6d-dc8f-4e96-bb7d-0794a436baff",
+                            SecurityStamp = "1755f9d3-c2f8-4638-bc25-2b4725a70048",
                             TwoFactorEnabled = false,
-                            UserName = "dharamvir1@mindfiresolutions.com"
+                            UserName = "mfsi.dharamvir@gmail.com"
                         });
                 });
 
@@ -143,6 +143,9 @@ namespace DemoProject.Data.Migrations
                     b.Property<string>("Email")
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
+
+                    b.Property<string>("FileName")
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .HasMaxLength(450)
@@ -209,14 +212,14 @@ namespace DemoProject.Data.Migrations
                         new
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5c578e",
-                            ConcurrencyStamp = "b1ad9425-5c96-45ec-8427-d8fe122eb6a4",
+                            ConcurrencyStamp = "cfcc2a60-448c-4bc4-bb6e-294e88e237b0",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = "7e51f693-ff34-49fe-a998-d53192b40e51",
-                            ConcurrencyStamp = "74dd14ff-70a7-4483-9cf8-1c6fd90f1301",
+                            ConcurrencyStamp = "eaf1c8e1-671e-4582-852c-024395ae077e",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

@@ -73,6 +73,7 @@ namespace DemoProject.Data.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(450)", maxLength: 450, nullable: true),
+                    FileName = table.Column<string>(type: "nvarchar(max)", nullable: true),
                     Email = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
                     PhoneNumber = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
                     Address = table.Column<string>(type: "nvarchar(max)", nullable: true)
@@ -131,14 +132,14 @@ namespace DemoProject.Data.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "7de6b658-4034-4dd8-9480-bb985e5c578e", "b1ad9425-5c96-45ec-8427-d8fe122eb6a4", "Admin", "ADMIN" },
-                    { "7e51f693-ff34-49fe-a998-d53192b40e51", "74dd14ff-70a7-4483-9cf8-1c6fd90f1301", "Customer", "CUSTOMER" }
+                    { "7de6b658-4034-4dd8-9480-bb985e5c578e", "cfcc2a60-448c-4bc4-bb6e-294e88e237b0", "Admin", "ADMIN" },
+                    { "7e51f693-ff34-49fe-a998-d53192b40e51", "eaf1c8e1-671e-4582-852c-024395ae077e", "Customer", "CUSTOMER" }
                 });
 
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "7de6b658-4034-4dd8-9480-bb985e5j778e", 0, "32cbe1b1-e6a2-419d-a0ab-09816845482b", "dharamvir1@mindfiresolutions.com", false, "Dharamvir", false, null, null, "DHARAMVIR1@MINDFIRESOLUTIONS.COM", "AQAAAAIAAYagAAAAEPIlhGUuGfhxth2NFR4AAyxAAMI7NnQ2rHjEJg1mlpOpscZD1fgdYGoOYGSj8Oqq/Q==", null, false, "480c2e6d-dc8f-4e96-bb7d-0794a436baff", false, "dharamvir1@mindfiresolutions.com" });
+                values: new object[] { "7de6b658-4034-4dd8-9480-bb985e5j778e", 0, "0e17a348-bf57-4743-9441-47b254d80f3a", "mfsi.dharamvir@gmail.com", false, "Dharamvir", false, null, null, "MFSI.DHARAMVIR@GMAIL.COM", "AQAAAAIAAYagAAAAELXeatkMoAMoo9zB7bqRY/ZwN0/Rs45QxinkS/3OIh+TXey1WSesJ9sfUz0HLDauDg==", null, false, "1755f9d3-c2f8-4638-bc25-2b4725a70048", false, "mfsi.dharamvir@gmail.com" });
 
             migrationBuilder.InsertData(
                 table: "AspNetUserRoles",

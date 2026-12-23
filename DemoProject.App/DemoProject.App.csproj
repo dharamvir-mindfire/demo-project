@@ -17,8 +17,8 @@
 		<PackageReference Include="Microsoft.Bcl.Cryptography" Version="11.0.1" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="10.0.16" />
 		<PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
@@ -32,31 +32,33 @@
 		<PackageReference Include="NSwag.AspNetCore" Version="14.8.0" />
 		<PackageReference Include="NSwag.Core" Version="14.8.0" />
 		<PackageReference Include="NSwag.MSBuild" Version="14.8.0">
-		  <PrivateAssets>all</PrivateAssets>
-		  <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
 		</PackageReference>
 		<PackageReference Include="System.Text.Json" Version="11.0.1" />
 		<PackageReference Include="System.Formats.Asn1" Version="11.0.1" />
+		<PackageReference Include="YamlDotNet" Version="18.1.2" />
 	</ItemGroup>
 	<ItemGroup>
 		<InternalsVisibleTo Include="$(AssemblyName).Test" />
 	</ItemGroup>
 	<ItemGroup>
-	  <ProjectReference Include="..\DemoProject.Data\DemoProject.Data.csproj" />
-	  <ProjectReference Include="..\DemoProject.Infrastructure\DemoProject.Infrastructure.csproj" />
-	  <ProjectReference Include="..\DemoProject.Domain\DemoProject.Domain.csproj" />
+		<ProjectReference Include="..\DemoProject.Data\DemoProject.Data.csproj" />
+		<ProjectReference Include="..\DemoProject.Infrastructure\DemoProject.Infrastructure.csproj" />
+		<ProjectReference Include="..\DemoProject.Domain\DemoProject.Domain.csproj" />
 	</ItemGroup>
 	<ItemGroup>
 		<!-- Exclude all environment-specific appsettings files from publishing -->
 		<Content Update="appsettings.*.json" CopyToPublishDirectory="Never" />
 
 		<!-- Re-include only the matching environment file if EnvironmentName is passed -->
-		<Content Update="appsettings.$(EnvironmentName).json"
-				 CopyToPublishDirectory="PreserveNewest"
-				 Condition="'$(EnvironmentName)' != ''" />
+		<Content Update="appsettings.$(EnvironmentName).json" CopyToPublishDirectory="PreserveNewest" Condition="'$(EnvironmentName)' != ''" />
 	</ItemGroup>
 	<ItemGroup>
-	  <Folder Include="wwwroot\" />
+		<Folder Include="wwwroot\" />
+	</ItemGroup>
+	<ItemGroup>
+		<Folder Include="ReactApp\" />
 	</ItemGroup>
 	<Target Name="BuildReact" BeforeTargets="Build">
 		<Exec Command="npm install" WorkingDirectory="$(ProjectDir)..\Frontend.React" />
@@ -68,5 +70,28 @@
 		</ItemGroup>
 
 		<Copy SourceFiles="@(ReactDistFiles)" DestinationFiles="@(ReactDistFiles->'$(ProjectDir)ReactApp\%(RecursiveDir)%(Filename)%(Extension)')" />
+	</Target>
+
+
+	<Target Name="CopyReactAppFiles" AfterTargets="Build">
+		<ItemGroup>
+			<ReactFiles Include="$(MSBuildProjectDirectory)\ReactApp\**\*" />
+		</ItemGroup>
+
+		<Copy
+			SourceFiles="@(ReactFiles)"
+			DestinationFiles="@(ReactFiles->'$(OutDir)ReactApp\%(RecursiveDir)%(Filename)%(Extension)')"
+			SkipUnchangedFiles="true" />
+	</Target>
+
+	<Target Name="PublishReactAppFiles" AfterTargets="Publish">
+		<ItemGroup>
+			<ReactFiles Include="$(MSBuildProjectDirectory)\ReactApp\**\*" />
+		</ItemGroup>
+
+		<Copy
+			SourceFiles="@(ReactFiles)"
+			DestinationFiles="@(ReactFiles->'$(PublishDir)ReactApp\%(RecursiveDir)%(Filename)%(Extension)')"
+			SkipUnchangedFiles="true" />
 	</Target>
 </Project>

@@ -2,32 +2,30 @@ using DemoProject.Data.Models;
 using DemoProject.Database;
 using DemoProject.Domain.Dtos;
 using DemoProject.Domain.Interfaces;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace DemoProject.Infrastructure.Services;
 
-public sealed class PersonServices : IPersonServices
+public sealed class PersonServices(AppDbContext _context, IAzureBlobService _azureBlobService) : IPersonServices
 {
-    private readonly AppDbContext _context;
-
-    public PersonServices(AppDbContext context)
-    {
-        _context = context;
-    }
-
-    public ResponseDto<List<PersonDto>> GetAll()
+    public async Task<ResponseDto<List<PersonDto>>> GetAll()
     {
         var persons = _context.Persons
             .Select(p => new PersonDto
             {
                 Id = p.Id,
                 Name = p.Name ?? string.Empty,
+                FileName = p.FileName ?? string.Empty,
                 Email = p.Email ?? string.Empty,
                 PhoneNumber = p.PhoneNumber ?? string.Empty,
                 Address = p.Address ?? string.Empty
             })
             .ToList();
-
+        foreach (var item in persons)
+        {
+            item.FileUrl = await _azureBlobService.GenerateTemporaryUrlAsync(item.FileName);
+        }
         return new ResponseDto<List<PersonDto>>
         {
             StatusCode = 200,
@@ -56,25 +54,27 @@ public sealed class PersonServices : IPersonServices
             }
         };
     }
-    public ResponseDto<PersonDto> Add(PersonDto payload)
+    public async Task<ResponseDto<PersonDto>> Add([FromForm] PersonDto payload)
     {
         if (payload is null)
         {
             return new ResponseDto<PersonDto> { StatusCode = 400, Message = "Person payload is required." };
         }
-
+        string? filename = null;
+        if (payload.File != null)
+        {
+            filename = await _azureBlobService.UploadFileAsync(payload.File);
+        }
         var entity = new Person
         {
             Name = payload.Name,
             Email = payload.Email,
             PhoneNumber = payload.PhoneNumber,
             Address = payload.Address,
+            FileName = filename
         };
 
-        var personType = new PersonType() { PersonId = entity.Id };
-
-        _context.Persons.AddAsync(entity);
-        _context.PersonTypes.Add(personType);
+        await _context.Persons.AddAsync(entity);
         _context.SaveChanges();
 
         payload.Id = entity.Id;
@@ -86,7 +86,7 @@ public sealed class PersonServices : IPersonServices
         };
     }
 
-    public ResponseDto<PersonDto> Update(PersonDto payload)
+    public async Task<ResponseDto<PersonDto>> Update(PersonDto payload)
     {
         if (payload is null)
         {
@@ -98,7 +98,14 @@ public sealed class PersonServices : IPersonServices
         {
             return new ResponseDto<PersonDto> { StatusCode = 404, Message = "Person not found." };
         }
-
+        if (payload.File != null)
+        {
+            if (existing.FileName != null)
+            {
+                await _azureBlobService.DeleteFileAsync(existing.FileName);
+            }
+            existing.FileName = await _azureBlobService.UploadFileAsync(payload.File);
+        }
         existing.Name = payload.Name;
         existing.Email = payload.Email;
         existing.PhoneNumber = payload.PhoneNumber;

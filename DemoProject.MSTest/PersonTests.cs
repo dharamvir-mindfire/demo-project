@@ -1,12 +1,7 @@
 ﻿using Microsoft.AspNetCore.Mvc.Testing;
 using Newtonsoft.Json;
-using System;
-using System.Collections.Generic;
-using System.Linq;
 using System.Net;
 using System.Net.Http.Headers;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace DemoProject.Test
 {
@@ -24,7 +19,7 @@ namespace DemoProject.Test
             var response = await httpClient.GetAsync("/api/v1/Persons/GetAll");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
             var data = JsonConvert.DeserializeObject<dynamic>(await response.Content.ReadAsStringAsync());
-            Assert.IsTrue(data.Count > 0);
+            Assert.IsTrue(data?.Count > 0);
         }
     }
 }
