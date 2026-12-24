@@ -23,7 +23,6 @@ export const todoServices = createApi({
       async onQueryStarted(payload, { dispatch, queryFulfilled }) {
         try {
           const { data } = await queryFulfilled;
-          console.log(data);
           const patchResult = dispatch(
             todoServices.util.updateQueryData(
               "getTodos",
@@ -49,7 +48,9 @@ export const todoServices = createApi({
             todoServices.util.updateQueryData(
               "getTodos",
               undefined,
-              (draft) => {},
+              (draft) => {
+                draft.push(data);
+              },
             ),
           );
         } catch {}
@@ -60,6 +61,7 @@ export const todoServices = createApi({
 
 export const {
   useGetTodosQuery,
+  useLazyGetTodosQuery,
   useGetTodoQuery,
   useAddTodoMutation,
   useUpdateTodoMutation,

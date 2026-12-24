@@ -3,7 +3,6 @@ import Login from './pages/Login'
 import Registration from './pages/Registration'
 import BaseLayout from "./layouts/BaseLayout";
 import { Navigate, RouteObject } from "react-router-dom";
-import Home from "./pages/Home";
 import Todos from "./pages/Todos";
 import WebsiteLayout from "./layouts/WebsiteLayout";
 
@@ -41,7 +40,7 @@ const routes = (isLoggedIn: boolean = false): RouteObject[] => {
                 },
                 {
                     path: "",
-                    element: <Home />,
+                    element: <Todos />,
                 },
                 {
                     path: "todos",

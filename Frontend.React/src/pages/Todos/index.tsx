@@ -2,7 +2,7 @@ import React, { FormEvent, FormEventHandler, useEffect, useState } from "react";
 import Modal from "../../base-components/Modal";
 import {
   useAddTodoMutation,
-  useGetTodosQuery,
+  useLazyGetTodosQuery,
   useUpdateTodoMutation,
 } from "../../services/todoServices";
 import { EyeIcon, PencilSquareIcon } from "@heroicons/react/24/outline";
@@ -12,7 +12,8 @@ import { useAppDispatch } from "../../store";
 const Component = () => {
   const dispatch = useAppDispatch();
   const [page, setPage] = useState(1);
-  const { data, error, isError, status } = useGetTodosQuery(page);
+  const [triggerFetch, { data, error, isError, status }] =
+    useLazyGetTodosQuery();
   const [add] = useAddTodoMutation();
   const [update] = useUpdateTodoMutation();
   const [modal, setModal] = useState<boolean>(false);
@@ -21,6 +22,8 @@ const Component = () => {
   useEffect(() => {
     if ((error as any)?.status == 401) {
       dispatch(removeAuthUser());
+    } else {
+      triggerFetch(page);
     }
   }, [(error as any)?.status]);
 
@@ -29,19 +32,22 @@ const Component = () => {
     setModal(true);
   };
 
-  const onSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const formData = new FormData(event?.currentTarget);
-    if (model?.id) {
-      formData.append("id", model.id)
-      update(formData).then(
-        (res) => {}
-      );
-    } else {
-      add(formData).then((res) => {});
+    try {
+      const formData = new FormData(event?.currentTarget);
+      if (model?.id) {
+        formData.append("id", model.id);
+        await update(formData);
+      } else {
+        await add(formData);
+      }
+      setModal(false);
+      setModel(undefined);
+    } catch {
+    } finally {
+      triggerFetch(page);
     }
-    setModal(false);
-    setModel(undefined);
   };
 
   return (
@@ -50,17 +56,17 @@ const Component = () => {
       <button onClick={() => addUpdateItem()}>Add Item</button>
       <ul>
         {data?.map((item) => (
-          <li className="flex" key={item?.id}>
+          <li className="flex items-center" key={item?.id}>
             {item?.name || "NA"}{" "}
             <EyeIcon
               onClick={() => open(item.fileUrl)}
-              className=" cursor-pointer size-5"
+              className="ml-2 cursor-pointer size-5"
             />
             <PencilSquareIcon
               onClick={() => {
                 addUpdateItem(item);
               }}
-              className=" cursor-pointer size-5"
+              className="ml-2 cursor-pointer size-5"
             />
           </li>
         ))}
@@ -76,32 +82,12 @@ const Component = () => {
             defaultValue={model?.name}
           />
           <input
-            name="email"
-            placeholder="Email"
-            className="w-full border border-gray-500 p-1.5 rounded-sm mb-1"
-            required
-            defaultValue={model?.email}
-          />
-          <input
-            name="phoneNumber"
-            placeholder="Phone Number"
-            className="w-full border border-gray-500 p-1.5 rounded-sm mb-1"
-            required
-            defaultValue={model?.phoneNumber}
-          />
-          <input
             name="file"
             type="file"
             placeholder="File"
             className="w-full border border-gray-500 p-1.5 rounded-sm mb-1"
             value={model?.file?.name}
             defaultValue={model?.file?.name}
-          />
-          <textarea
-            name="address"
-            placeholder="Address"
-            className="w-full border border-gray-500 p-1.5 rounded-sm mb-1"
-            defaultValue={model?.address}
           />
           <input
             type="submit"
