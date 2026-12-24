@@ -95,15 +95,15 @@ namespace DemoProject.Data.Migrations
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5j778e",
                             AccessFailedCount = 0,
-                            ConcurrencyStamp = "0e17a348-bf57-4743-9441-47b254d80f3a",
+                            ConcurrencyStamp = "e0f64e76-d6b6-4e56-8ee9-c39812ccac25",
                             Email = "mfsi.dharamvir@gmail.com",
                             EmailConfirmed = false,
                             FullName = "Dharamvir",
                             LockoutEnabled = false,
                             NormalizedUserName = "MFSI.DHARAMVIR@GMAIL.COM",
-                            PasswordHash = "AQAAAAIAAYagAAAAELXeatkMoAMoo9zB7bqRY/ZwN0/Rs45QxinkS/3OIh+TXey1WSesJ9sfUz0HLDauDg==",
+                            PasswordHash = "AQAAAAIAAYagAAAAECwkY+EDle6Q7Di2Gpzsv32nYmmAvKoLrq6ireRKUmYp0oMXL7/fgsLxxaJdfIEsgA==",
                             PhoneNumberConfirmed = false,
-                            SecurityStamp = "1755f9d3-c2f8-4638-bc25-2b4725a70048",
+                            SecurityStamp = "b9d29f98-ef56-479d-b94c-965e40beeba1",
                             TwoFactorEnabled = false,
                             UserName = "mfsi.dharamvir@gmail.com"
                         });
@@ -134,23 +134,12 @@ namespace DemoProject.Data.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<long>("Id"));
 
-                    b.Property<string>("Address")
-                        .HasColumnType("nvarchar(max)");
-
-                    b.Property<string>("Email")
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
-
                     b.Property<string>("FileName")
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Name")
                         .HasMaxLength(450)
                         .HasColumnType("nvarchar(450)");
-
-                    b.Property<string>("PhoneNumber")
-                        .HasMaxLength(10)
-                        .HasColumnType("nvarchar(10)");
 
                     b.HasKey("Id");
 
@@ -209,14 +198,14 @@ namespace DemoProject.Data.Migrations
                         new
                         {
                             Id = "7de6b658-4034-4dd8-9480-bb985e5c578e",
-                            ConcurrencyStamp = "cfcc2a60-448c-4bc4-bb6e-294e88e237b0",
+                            ConcurrencyStamp = "87b664c5-c205-4079-87c8-3c504f7787e6",
                             Name = "Admin",
                             NormalizedName = "ADMIN"
                         },
                         new
                         {
                             Id = "7e51f693-ff34-49fe-a998-d53192b40e51",
-                            ConcurrencyStamp = "eaf1c8e1-671e-4582-852c-024395ae077e",
+                            ConcurrencyStamp = "5a50a659-c45d-495c-9a76-26e8e07685d4",
                             Name = "Customer",
                             NormalizedName = "CUSTOMER"
                         });

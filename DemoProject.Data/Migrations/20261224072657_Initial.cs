@@ -73,10 +73,7 @@ namespace DemoProject.Data.Migrations
                     Id = table.Column<long>(type: "bigint", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     Name = table.Column<string>(type: "nvarchar(450)", maxLength: 450, nullable: true),
-                    FileName = table.Column<string>(type: "nvarchar(max)", nullable: true),
-                    Email = table.Column<string>(type: "nvarchar(100)", maxLength: 100, nullable: true),
-                    PhoneNumber = table.Column<string>(type: "nvarchar(10)", maxLength: 10, nullable: true),
-                    Address = table.Column<string>(type: "nvarchar(max)", nullable: true)
+                    FileName = table.Column<string>(type: "nvarchar(max)", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -132,14 +129,14 @@ namespace DemoProject.Data.Migrations
                 columns: new[] { "Id", "ConcurrencyStamp", "Name", "NormalizedName" },
                 values: new object[,]
                 {
-                    { "7de6b658-4034-4dd8-9480-bb985e5c578e", "cfcc2a60-448c-4bc4-bb6e-294e88e237b0", "Admin", "ADMIN" },
-                    { "7e51f693-ff34-49fe-a998-d53192b40e51", "eaf1c8e1-671e-4582-852c-024395ae077e", "Customer", "CUSTOMER" }
+                    { "7de6b658-4034-4dd8-9480-bb985e5c578e", "87b664c5-c205-4079-87c8-3c504f7787e6", "Admin", "ADMIN" },
+                    { "7e51f693-ff34-49fe-a998-d53192b40e51", "5a50a659-c45d-495c-9a76-26e8e07685d4", "Customer", "CUSTOMER" }
                 });
 
             migrationBuilder.InsertData(
                 table: "AspNetUsers",
                 columns: new[] { "Id", "AccessFailedCount", "ConcurrencyStamp", "Email", "EmailConfirmed", "FullName", "LockoutEnabled", "LockoutEnd", "NormalizedEmail", "NormalizedUserName", "PasswordHash", "PhoneNumber", "PhoneNumberConfirmed", "SecurityStamp", "TwoFactorEnabled", "UserName" },
-                values: new object[] { "7de6b658-4034-4dd8-9480-bb985e5j778e", 0, "0e17a348-bf57-4743-9441-47b254d80f3a", "mfsi.dharamvir@gmail.com", false, "Dharamvir", false, null, null, "MFSI.DHARAMVIR@GMAIL.COM", "AQAAAAIAAYagAAAAELXeatkMoAMoo9zB7bqRY/ZwN0/Rs45QxinkS/3OIh+TXey1WSesJ9sfUz0HLDauDg==", null, false, "1755f9d3-c2f8-4638-bc25-2b4725a70048", false, "mfsi.dharamvir@gmail.com" });
+                values: new object[] { "7de6b658-4034-4dd8-9480-bb985e5j778e", 0, "e0f64e76-d6b6-4e56-8ee9-c39812ccac25", "mfsi.dharamvir@gmail.com", false, "Dharamvir", false, null, null, "MFSI.DHARAMVIR@GMAIL.COM", "AQAAAAIAAYagAAAAECwkY+EDle6Q7Di2Gpzsv32nYmmAvKoLrq6ireRKUmYp0oMXL7/fgsLxxaJdfIEsgA==", null, false, "b9d29f98-ef56-479d-b94c-965e40beeba1", false, "mfsi.dharamvir@gmail.com" });
 
             migrationBuilder.InsertData(
                 table: "AspNetUserRoles",
