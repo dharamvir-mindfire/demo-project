@@ -111,14 +111,17 @@ public sealed class TodoServices(AppDbContext _context, IAzureBlobService _azure
         };
     }
 
-    public ResponseDto<TodoDto> Delete(long id)
+    public async Task<ResponseDto<TodoDto>> Delete(long id)
     {
         var todo = _context.Todos.FirstOrDefault(p => p.Id == id);
         if (todo is null)
         {
             return new ResponseDto<TodoDto> { StatusCode = 404, Message = "Todo not found." };
         }
-
+        if (todo.FileName != null)
+        {
+            await _azureBlobService.DeleteFileAsync(todo.FileName);
+        }
         _context.Todos.Remove(todo);
         _context.SaveChanges();
 

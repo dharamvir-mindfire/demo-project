@@ -2,10 +2,15 @@ import React, { FormEvent, FormEventHandler, useEffect, useState } from "react";
 import Modal from "../../base-components/Modal";
 import {
   useAddTodoMutation,
+  useDeleteTodoMutation,
   useLazyGetTodosQuery,
   useUpdateTodoMutation,
 } from "../../services/todoServices";
-import { EyeIcon, PencilSquareIcon } from "@heroicons/react/24/outline";
+import {
+  EyeIcon,
+  PencilSquareIcon,
+  TrashIcon,
+} from "@heroicons/react/24/outline";
 import { removeAuthUser } from "../Login/Redux";
 import { useAppDispatch } from "../../store";
 
@@ -16,6 +21,7 @@ const Component = () => {
     useLazyGetTodosQuery();
   const [add] = useAddTodoMutation();
   const [update] = useUpdateTodoMutation();
+  const [deleteTodo] = useDeleteTodoMutation();
   const [modal, setModal] = useState<boolean>(false);
   const [model, setModel] = useState<any>();
 
@@ -49,11 +55,19 @@ const Component = () => {
       triggerFetch(page);
     }
   };
-
+  const deleteItem = (id) => {
+    const confirmDelete = window.confirm(
+      "Are you sure you want to delete this item?",
+    );
+    if (confirmDelete) {
+      deleteTodo(id).finally(() => triggerFetch(page));
+    }
+  };
   return (
     <div>
-      <h1>Items</h1>
+      <h1>Todos</h1>
       <button onClick={() => addUpdateItem()}>Add Item</button>
+      {data?.length == 0 && <div className="p-2">No item</div>}
       <ul>
         {data?.map((item) => (
           <li className="flex items-center" key={item?.id}>
@@ -65,6 +79,12 @@ const Component = () => {
             <PencilSquareIcon
               onClick={() => {
                 addUpdateItem(item);
+              }}
+              className="ml-2 cursor-pointer size-5"
+            />
+            <TrashIcon
+              onClick={() => {
+                deleteItem(item?.id);
               }}
               className="ml-2 cursor-pointer size-5"
             />

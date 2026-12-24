@@ -8,6 +8,6 @@ namespace DemoProject.Domain.Interfaces
         ResponseDto<TodoDto> Get(Int64 id);
         Task<ResponseDto<TodoDto>> Add(TodoDto payload);
         Task<ResponseDto<TodoDto>> Update(TodoDto payload);
-        ResponseDto<TodoDto> Delete(Int64 id);
+        Task<ResponseDto<TodoDto>> Delete(Int64 id);
     }
 }

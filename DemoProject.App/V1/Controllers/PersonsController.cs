@@ -57,9 +57,9 @@ namespace DemoProject.App.V1.Controllers
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpDelete]
-        public IActionResult Delete(Int64 id)
+        public async Task<IActionResult> Delete(Int64 id)
         {
-            var response = _todoServices.Delete(id);
+            var response = await _todoServices.Delete(id);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.Message);
         }

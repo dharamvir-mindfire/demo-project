@@ -56,6 +56,12 @@ export const todoServices = createApi({
         } catch {}
       },
     }),
+    deleteTodo: builder.mutation<any, any>({
+      query: (id) => ({
+        url: `${controller}/Delete?id=${id}`,
+        method: "DELETE",
+      }),
+    }),
   }),
 });
 
@@ -65,4 +71,5 @@ export const {
   useGetTodoQuery,
   useAddTodoMutation,
   useUpdateTodoMutation,
+  useDeleteTodoMutation,
 } = todoServices;
