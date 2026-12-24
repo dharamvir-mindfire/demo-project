@@ -13,53 +13,53 @@ namespace DemoProject.App.V1.Controllers
     [ApiVersion("1.0")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [Authorize(Roles = "Customer")]
-    public class PersonsController : ControllerBase
+    public class TodosController : ControllerBase
     {
-        private readonly IPersonServices _personServices;
-        public PersonsController(IPersonServices personServices)
+        private readonly ITodoServices _todoServices;
+        public TodosController(ITodoServices todoServices)
         {
-            _personServices = personServices;
+            _todoServices = todoServices;
         }
         [HttpGet]
         public async Task<IActionResult> GetAll([FromServices] IMemoryCache cache)
         {
-            var response = await _personServices.GetAll();
-            cache.Set(nameof(PersonDto), response.Data ?? [], TimeSpan.FromDays(1));
+            var response = await _todoServices.GetAll();
+            cache.Set(nameof(TodoDto), response.Data ?? [], TimeSpan.FromDays(1));
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpGet("id:int")]
         public IActionResult Get(int id)
         {
-            var response = _personServices.Get(id);
+            var response = _todoServices.Get(id);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpGet("id")]
         public IActionResult Get(string id)
         {
-            var response = _personServices.Get(1);
+            var response = _todoServices.Get(1);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpPost]
-        public async Task<IActionResult> Add(PersonDto payload)
+        public async Task<IActionResult> Add(TodoDto payload)
         {
-            var response = await _personServices.Add(payload);
+            var response = await _todoServices.Add(payload);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpPut]
-        public async Task<IActionResult> Update(PersonDto payload)
+        public async Task<IActionResult> Update(TodoDto payload)
         {
-            var response = await _personServices.Update(payload);
+            var response = await _todoServices.Update(payload);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpDelete]
         public IActionResult Delete(Int64 id)
         {
-            var response = _personServices.Delete(id);
+            var response = _todoServices.Delete(id);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.Message);
         }

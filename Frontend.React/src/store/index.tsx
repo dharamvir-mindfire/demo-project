@@ -6,7 +6,7 @@ import { rootReducers } from "./reducers";
 import { persistStore, persistReducer } from "redux-persist";
 import storageModule from 'redux-persist/lib/storage';
 
-import { empServices } from "../services/empServices";
+import { todoServices } from "../services/todoServices";
 
 const storage = (storageModule as any).default || storageModule;                 
 
@@ -18,7 +18,7 @@ console.log('removeItem:', typeof storage?.removeItem);
 const persistConfig = {
   key: "demo-root",
   storage,
-  blacklist: [authServices.reducerPath, empServices.reducerPath],
+  blacklist: [authServices.reducerPath, todoServices.reducerPath],
 };
 const persistedReducer = persistReducer(persistConfig, rootReducers);
 
@@ -36,7 +36,7 @@ export const store = configureStore({
           "persist/REGISTER",
         ],
       },
-    }).concat(authServices.middleware, empServices.middleware),
+    }).concat(authServices.middleware, todoServices.middleware),
 });
 export const persist = persistStore(store);
 setupListeners(store.dispatch);

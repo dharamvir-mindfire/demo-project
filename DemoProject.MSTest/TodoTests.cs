@@ -6,17 +6,17 @@ using System.Net.Http.Headers;
 namespace DemoProject.Test
 {
     [TestClass]
-    public class PersonTests
+    public class TodoTests
     {
         [TestMethod]
-        public async Task PersonsTest()
+        public async Task TodosTest()
         {
             var authToken = Token.token;
             var webFactory = new WebApplicationFactory<Program>();
             var httpClient = webFactory.CreateClient();
             httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
             httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", authToken);
-            var response = await httpClient.GetAsync("/api/v1/Persons/GetAll");
+            var response = await httpClient.GetAsync("/api/v1/Todos/GetAll");
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
             var data = JsonConvert.DeserializeObject<dynamic>(await response.Content.ReadAsStringAsync());
             Assert.IsTrue(data?.Count > 0);

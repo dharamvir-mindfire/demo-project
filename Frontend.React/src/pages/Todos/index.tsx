@@ -1,10 +1,10 @@
 import React, { FormEvent, FormEventHandler, useEffect, useState } from "react";
 import Modal from "../../base-components/Modal";
 import {
-  useAddPersonMutation,
-  useGetPersonsQuery,
-  useUpdatePersonMutation,
-} from "../../services/empServices";
+  useAddTodoMutation,
+  useGetTodosQuery,
+  useUpdateTodoMutation,
+} from "../../services/todoServices";
 import { EyeIcon, PencilSquareIcon } from "@heroicons/react/24/outline";
 import { removeAuthUser } from "../Login/Redux";
 import { useAppDispatch } from "../../store";
@@ -12,9 +12,9 @@ import { useAppDispatch } from "../../store";
 const Component = () => {
   const dispatch = useAppDispatch();
   const [page, setPage] = useState(1);
-  const { data, error, isError, status } = useGetPersonsQuery(page);
-  const [add] = useAddPersonMutation();
-  const [update] = useUpdatePersonMutation();
+  const { data, error, isError, status } = useGetTodosQuery(page);
+  const [add] = useAddTodoMutation();
+  const [update] = useUpdateTodoMutation();
   const [modal, setModal] = useState<boolean>(false);
   const [model, setModel] = useState<any>();
 
@@ -33,6 +33,7 @@ const Component = () => {
     event.preventDefault();
     const formData = new FormData(event?.currentTarget);
     if (model?.id) {
+      formData.append("id", model.id)
       update(formData).then(
         (res) => {}
       );
@@ -65,7 +66,7 @@ const Component = () => {
         ))}
       </ul>
       <Modal open={modal} onRequestClose={setModal}>
-        <div>Add/Update Person</div>
+        <div>Add/Update Todo</div>
         <form id="form-element" onSubmit={onSubmit}>
           <input
             name="name"

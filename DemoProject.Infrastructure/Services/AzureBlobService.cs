@@ -14,10 +14,10 @@ namespace DemoProject.Infrastructure.Services
         public AzureBlobService(IConfiguration configuration)
         {
             var connectionString =
-                configuration["AzureBlobStorage:ConnectionString"];
+                configuration["AzurBlobStorage:ConnectionString"];
 
             var containerName =
-                configuration["AzureBlobStorage:ContainerName"];
+                configuration["AzurBlobStorage:ContainerName"];
 
             var blobServiceClient =
                 new BlobServiceClient(connectionString);
@@ -81,6 +81,10 @@ namespace DemoProject.Infrastructure.Services
 
         public async Task<string> GenerateTemporaryUrlAsync(string blobName, int expiryMinutes = 1)
         {
+            if (blobName == null)
+            {
+                return "";
+            }
             var blobClient =
                 _containerClient.GetBlobClient(blobName);
 

@@ -309,8 +309,8 @@ paket-files/
 # FAKE - F# Make
 .fake/
 
-# CodeRush personal settings
-.cr/personal
+# CodeRush todoal settings
+.cr/todoal
 
 # Python Tools for Visual Studio (PTVS)
 __pycache__/

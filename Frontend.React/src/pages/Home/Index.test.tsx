@@ -3,19 +3,19 @@ import React from 'react';
 import Home from '.';
 import { connect } from 'react-redux';
 import { render } from '@testing-library/react';
-import { useGetPersonsQuery } from '../../services/empServices';
+import { useGetTodosQuery } from '../../services/todoServices';
 
 jest.mock('react-redux');
 
 // Mock the home query hook
-jest.mock('../../services/empServices', () => ({
-    useGetPersonsQuery: jest.fn(),
+jest.mock('../../services/todoServices', () => ({
+    useGetTodosQuery: jest.fn(),
 }));
 
-const mockGetPersons = jest.fn();
+const mockGetTodos = jest.fn();
 
 beforeEach(() => {
-    (useGetPersonsQuery as jest.Mock).mockReturnValue([mockGetPersons]);
+    (useGetTodosQuery as jest.Mock).mockReturnValue([mockGetTodos]);
 });
 
 describe('Home Component', () => {

@@ -67,7 +67,7 @@ namespace DemoProject.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Persons",
+                name: "Todos",
                 columns: table => new
                 {
                     Id = table.Column<long>(type: "bigint", nullable: false)
@@ -80,7 +80,7 @@ namespace DemoProject.Data.Migrations
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Persons", x => x.Id);
+                    table.PrimaryKey("PK_Todos", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -108,21 +108,21 @@ namespace DemoProject.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "PersonTypes",
+                name: "TodoTypes",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    PersonId = table.Column<long>(type: "bigint", nullable: false),
+                    TodoId = table.Column<long>(type: "bigint", nullable: false),
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_PersonTypes", x => x.Id);
+                    table.PrimaryKey("PK_TodoTypes", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_PersonTypes_Persons_PersonId",
-                        column: x => x.PersonId,
-                        principalTable: "Persons",
+                        name: "FK_TodoTypes_Todos_TodoId",
+                        column: x => x.TodoId,
+                        principalTable: "Todos",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -171,9 +171,9 @@ namespace DemoProject.Data.Migrations
                 filter: "[NormalizedUserName] IS NOT NULL");
 
             migrationBuilder.CreateIndex(
-                name: "IX_PersonTypes_PersonId",
-                table: "PersonTypes",
-                column: "PersonId");
+                name: "IX_TodoTypes_TodoId",
+                table: "TodoTypes",
+                column: "TodoId");
         }
 
         /// <inheritdoc />
@@ -186,7 +186,7 @@ namespace DemoProject.Data.Migrations
                 name: "DeleteUsers");
 
             migrationBuilder.DropTable(
-                name: "PersonTypes");
+                name: "TodoTypes");
 
             migrationBuilder.DropTable(
                 name: "AspNetRoles");
@@ -195,7 +195,7 @@ namespace DemoProject.Data.Migrations
                 name: "AspNetUsers");
 
             migrationBuilder.DropTable(
-                name: "Persons");
+                name: "Todos");
         }
     }
 }

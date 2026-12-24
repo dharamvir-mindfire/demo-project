@@ -2,19 +2,19 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import { store } from "../store";
 import { baseQueryWithInterceptor } from "./rtkInterceptor";
 
-const controller = "Persons";
+const controller = "Todos";
 
-export const empServices = createApi({
-  reducerPath: "empServices",
+export const todoServices = createApi({
+  reducerPath: "todoServices",
   baseQuery: baseQueryWithInterceptor,
   endpoints: (builder) => ({
-    getPersons: builder.query<any[], any>({
+    getTodos: builder.query<any[], any>({
       query: (page = 0) => `${controller}/GetAll?page=${page}`,
     }),
-    getPerson: builder.query<any, any>({
+    getTodo: builder.query<any, any>({
       query: (id) => `${controller}/Get?id=${id}`,
     }),
-    addPerson: builder.mutation<any, any>({
+    addTodo: builder.mutation<any, any>({
       query: (payload) => ({
         url: `${controller}/Add`,
         method: "POST",
@@ -25,8 +25,8 @@ export const empServices = createApi({
           const { data } = await queryFulfilled;
           console.log(data);
           const patchResult = dispatch(
-            empServices.util.updateQueryData(
-              "getPersons",
+            todoServices.util.updateQueryData(
+              "getTodos",
               undefined,
               (draft) => {
                 draft.push(data);
@@ -36,7 +36,7 @@ export const empServices = createApi({
         } catch {}
       },
     }),
-    updatePerson: builder.mutation<any, any>({
+    updateTodo: builder.mutation<any, any>({
       query: (payload) => ({
         url: `${controller}/Update`,
         method: "PUT",
@@ -46,8 +46,8 @@ export const empServices = createApi({
         try {
           const { data } = await queryFulfilled;
           const patchResult = dispatch(
-            empServices.util.updateQueryData(
-              "getPersons",
+            todoServices.util.updateQueryData(
+              "getTodos",
               undefined,
               (draft) => {},
             ),
@@ -59,8 +59,8 @@ export const empServices = createApi({
 });
 
 export const {
-  useGetPersonsQuery,
-  useGetPersonQuery,
-  useAddPersonMutation,
-  useUpdatePersonMutation,
-} = empServices;
+  useGetTodosQuery,
+  useGetTodoQuery,
+  useAddTodoMutation,
+  useUpdateTodoMutation,
+} = todoServices;

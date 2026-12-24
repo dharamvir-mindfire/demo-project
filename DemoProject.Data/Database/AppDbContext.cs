@@ -16,14 +16,12 @@ namespace DemoProject.Database
             builder.Ignore<IdentityUserLogin<string>>();
             builder.Ignore<IdentityUserToken<string>>();
             builder.Ignore<IdentityRoleClaim<string>>();
-            builder.Entity<Person>().Property(p => p.Name).HasMaxLength(450);
-            builder.Entity<Person>().Property(p => p.Email).HasMaxLength(100);
-            builder.Entity<Person>().Property(p => p.PhoneNumber).HasMaxLength(10);
+            builder.Entity<Todo>().Property(p => p.Name).HasMaxLength(450);
             Seeder.RoleSeeder(builder);
             Seeder.FirstUserSeeder(builder);
         }
-        public virtual DbSet<Person> Persons { get; set; }
-        public virtual DbSet<PersonType> PersonTypes { get; set; }
+        public virtual DbSet<Todo> Todos { get; set; }
+        public virtual DbSet<TodoType> TodoTypes { get; set; }
         public virtual DbSet<AutoDeleteUser> DeleteUsers { get; set; }
     }
 }

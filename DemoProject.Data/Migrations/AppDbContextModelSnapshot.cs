@@ -126,7 +126,7 @@ namespace DemoProject.Data.Migrations
                     b.ToTable("DeleteUsers");
                 });
 
-            modelBuilder.Entity("DemoProject.Data.Models.Person", b =>
+            modelBuilder.Entity("DemoProject.Data.Models.Todo", b =>
                 {
                     b.Property<long>("Id")
                         .ValueGeneratedOnAdd()
@@ -154,10 +154,10 @@ namespace DemoProject.Data.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("Persons");
+                    b.ToTable("Todos");
                 });
 
-            modelBuilder.Entity("DemoProject.Data.Models.PersonType", b =>
+            modelBuilder.Entity("DemoProject.Data.Models.TodoType", b =>
                 {
                     b.Property<int>("Id")
                         .ValueGeneratedOnAdd()
@@ -169,14 +169,14 @@ namespace DemoProject.Data.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<long>("PersonId")
+                    b.Property<long>("TodoId")
                         .HasColumnType("bigint");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("PersonId");
+                    b.HasIndex("TodoId");
 
-                    b.ToTable("PersonTypes");
+                    b.ToTable("TodoTypes");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -244,15 +244,15 @@ namespace DemoProject.Data.Migrations
                         });
                 });
 
-            modelBuilder.Entity("DemoProject.Data.Models.PersonType", b =>
+            modelBuilder.Entity("DemoProject.Data.Models.TodoType", b =>
                 {
-                    b.HasOne("DemoProject.Data.Models.Person", "Person")
+                    b.HasOne("DemoProject.Data.Models.Todo", "Todo")
                         .WithMany()
-                        .HasForeignKey("PersonId")
+                        .HasForeignKey("TodoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Person");
+                    b.Navigation("Todo");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>

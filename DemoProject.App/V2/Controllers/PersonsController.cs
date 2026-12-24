@@ -12,44 +12,44 @@ namespace DemoProject.App.V2.Controllers
     [ApiVersion("2.0")]
     [Authorize(AuthenticationSchemes = JwtBearerDefaults.AuthenticationScheme)]
     [Authorize(Roles = "Customer")]
-    public class PersonsController : ControllerBase
+    public class TodosController : ControllerBase
     {
-        private readonly IPersonServices _personServices;
-        public PersonsController(IPersonServices personServices)
+        private readonly ITodoServices _todoServices;
+        public TodosController(ITodoServices todoServices)
         {
-            _personServices = personServices;
+            _todoServices = todoServices;
         }
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var response = await _personServices.GetAll();
+            var response = await _todoServices.GetAll();
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpGet]
         public IActionResult Get(int id)
         {
-            var response = _personServices.Get(id);
+            var response = _todoServices.Get(id);
             return new JsonResult(response);
         }
         [HttpPost]
-        public async Task<IActionResult> Add(PersonDto payload)
+        public async Task<IActionResult> Add(TodoDto payload)
         {
-            var response = await _personServices.Add(payload);
+            var response = await _todoServices.Add(payload);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpPut]
-        public async Task<IActionResult> Update(PersonDto payload)
+        public async Task<IActionResult> Update(TodoDto payload)
         {
-            var response = await _personServices.Update(payload);
+            var response = await _todoServices.Update(payload);
             Response.StatusCode = response.StatusCode;
             return new JsonResult(response.StatusCode == 200 ? response.Data : response.Message);
         }
         [HttpDelete]
         public IActionResult Delete(Int64 id)
         {
-            var response = _personServices.Delete(id);
+            var response = _todoServices.Delete(id);
             return new JsonResult(response);
         }
     }
